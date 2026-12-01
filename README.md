@@ -20,7 +20,7 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       |                        |                       |                    |
+| SRP       |  Order service contiene la logica de generacionde facturas|se traslado esta responsabilidad  a InvoicerGenerator| El formato de las facturas puede cambiar sin modificar OrderService|
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
