@@ -20,7 +20,7 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       |  Order service contiene la logica de generacionde facturas|se traslado esta responsabilidad  a InvoicerGenerator| El formato de las facturas puede cambiar sin modificar OrderService|
+| SRP       | 1. OrderService contenía la lógica de generación de facturas.<br>2. OrderService enviaba las notificaciones de confirmación (método `sendNotification()`), dependía directamente de `EmailNotification` y armaba el mensaje. | 1. Se trasladó la generación de facturas a `InvoiceGenerator`.<br>2. Se trasladó el envío de notificaciones a `OrderNotifier` (método `sendConfirmation()`). | 1. El formato de las facturas puede cambiar sin modificar `OrderService`.<br>2. Las notificaciones (mensaje o canal) pueden cambiar sin modificar `OrderService`. |
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
