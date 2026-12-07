@@ -3,12 +3,11 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: 5
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - Alexander Cahueñas
+  - David Puga
+  - Kevin Chicaiza
 
 ## 2. Objetivo
 
@@ -20,8 +19,8 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       | 1. OrderService contenía la lógica de generación de facturas.<br>2. OrderService enviaba las notificaciones de confirmación (método `sendNotification()`), dependía directamente de `EmailNotification` y armaba el mensaje. | 1. Se trasladó la generación de facturas a `InvoiceGenerator`.<br>2. Se trasladó el envío de notificaciones a `OrderNotifier` (método `sendConfirmation()`). | 1. El formato de las facturas puede cambiar sin modificar `OrderService`.<br>2. Las notificaciones (mensaje o canal) pueden cambiar sin modificar `OrderService`. |
-| OCP       |                        |                       |                    |
+| SRP | 1. OrderService contenía la lógica de generación de facturas.<br>2. OrderService enviaba las notificaciones de confirmación (método `sendNotification()`), dependía directamente de `EmailNotification` y armaba el mensaje. | 1. Se trasladó la generación de facturas a `InvoiceGenerator`.<br>2. Se trasladó el envío de notificaciones a `OrderNotifier` (método `sendConfirmation()`). | 1. El formato de las facturas puede cambiar sin modificar `OrderService`.<br>2. Las notificaciones (mensaje o canal) pueden cambiar sin modificar `OrderService`. |
+| OCP | 1. `DiscountCalculator` usaba una cadena de `if / else if` con los tipos de cliente escritos dentro.<br>2. Para agregar un nuevo descuento (como VIP) había que modificar la lógica de cálculo que ya funcionaba. | 1. Se creó la interfaz `DiscountPolicy` y una clase por política: `RegularDiscount` (5 %) y `PremiumDiscount` (10 %).<br>2. `DiscountCalculator` recorre las políticas registradas en `DiscountPolicies`; si ninguna aplica (OTHER), no hay descuento.<br>3. VIP (20 %) se agregó creando `VipDiscount` y registrándola, sin modificar `DiscountCalculator`. | 1. Se pueden agregar nuevas políticas de descuento sin modificar la lógica de cálculo.<br>2. Cada descuento está aislado en su propia clase, lo que reduce el riesgo de romper los existentes. |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
 | DIP       |                        |                       |                    |
@@ -30,11 +29,11 @@ comportamiento funcional.
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
 | Funcionamiento con un repositorio alternativo | |
 
 ## 5. Conclusión grupal
