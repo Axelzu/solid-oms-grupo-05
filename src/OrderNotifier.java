@@ -1,7 +1,8 @@
 public class OrderNotifier {
-    private final NotificationService notifications = new EmailNotification();
+    // Depende solo de la operacion que necesita: enviar correos.
+    private final EmailSender emailSender = new EmailNotification();
 
     public void sendConfirmation(Order order) {
-        notifications.sendEmail("Order confirmed: " + order.getId());
+        emailSender.sendEmail("Order confirmed: " + order.getId());
     }
 }
