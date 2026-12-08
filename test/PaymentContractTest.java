@@ -7,7 +7,7 @@ public class PaymentContractTest {
     }
     public static void main(String[] args) {
         // Escenarios de la tabla: pedido sin descuento (OTHER) de 10000 centavos.
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
         Order card = new Order("L1", 10000, "OTHER");
         Order deferred = new Order("L2", 10000, "OTHER");
         check("CreditCardPayment cobra 10000", service.processOrder(card, new CreditCardPayment()) == 10000);

@@ -1,8 +1,13 @@
 public class OrderService {
-    private final MemoryOrderRepository repository = new MemoryOrderRepository();
+    private final OrderRepository repository;
     private final DiscountCalculator discounts = new DiscountCalculator();
     private final InvoiceGenerator invoices = new InvoiceGenerator();
     private final OrderNotifier notifier = new OrderNotifier();
+
+    // El repositorio se recibe desde el exterior (inyeccion por constructor).
+    public OrderService(OrderRepository repository) {
+        this.repository = repository;
+    }
 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);

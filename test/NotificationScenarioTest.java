@@ -13,7 +13,7 @@ public class NotificationScenarioTest {
         PrintStream original = System.out;
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         System.setOut(new PrintStream(buffer));
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
         long regular = service.processOrder(new Order("A01", 10000, "REGULAR"), new CreditCardPayment());
         long premium = service.processOrder(new Order("A02", 20000, "PREMIUM"), new DeferredPayment());
         long vip = service.processOrder(new Order("A03", 10000, "VIP"), new CreditCardPayment());
